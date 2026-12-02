@@ -113,6 +113,7 @@ section#save{background:none;box-shadow:none;padding:6px 0 0;margin-top:8px}
 .steps li.cur>i{background:var(--sky);color:#fff}
 .steps span{font-size:18px}
 .ptable+.ptable{margin-top:34px}
+.stp+.stp{margin-top:28px;padding-top:6px;border-top:1px solid var(--line)}
 .ptitle{font-size:20px;font-weight:700;margin:6px 0 2px}
 .thead,.arow{display:grid;grid-template-columns:1fr 72px 72px;gap:6px 8px;align-items:center}
 .thead{margin-top:10px;font-size:16px;color:var(--ink);text-align:center;align-items:end}
@@ -189,7 +190,7 @@ label.big:first-of-type{margin-top:0}
 </head>
 <body id="top">
 <nav><div class="in" id="nav">
-<a href="#welcome"><b>1</b><span data-c="nav.0"></span></a><a href="#goals"><b>2</b><span data-c="nav.1"></span></a><a href="#current"><b>3</b><span data-c="nav.2"></span></a><a href="#wheel"><b>4</b><span data-c="nav.3"></span></a><a href="#summary"><b>5</b><span data-c="nav.4"></span></a>
+<a href="#welcome"><b>1</b><span data-c="nav.0"></span></a><a href="#goals"><b>2</b><span data-c="nav.1"></span></a><a href="#current"><b>3</b><span data-c="nav.2"></span></a><a href="#wheel"><b>4</b><span data-c="nav.3"></span></a><a href="#strengths"><b>5</b><span data-c="strengths.nav"></span></a><a href="#summary"><b>6</b><span data-c="nav.4"></span></a>
 </div><div id="bar"><i></i></div></nav>
 
 <div class="wrap">
@@ -240,6 +241,12 @@ label.big:first-of-type{margin-top:0}
 <p data-c="wheel.keyNote"></p>
 </div>
 </div>
+</section>
+
+<section id="strengths">
+<h2 data-c="strengths.title"></h2>
+<p class="sub" data-c="strengths.lead"></p>
+<div id="stBox" style="margin-top:14px"></div>
 </section>
 
 <section id="summary">
@@ -433,16 +440,26 @@ function renderSummaryLabels(){
   const L=c?C.summary.couple:C.summary.single;
   [1,2,3].forEach(i=>$('#sl'+i).textContent=L[i-1]);
 }
+function renderStrengths(){
+  const k=C.strengths,e=t=>String(t).replace(/</g,'&lt;');
+  const lab=(p,x)=>{
+    if(!S.couple)return k[x];
+    const n=(S['n.'+p]||'').trim()||(p==='a'?'':'בן/בת הזוג');
+    return n?k[x+'Of'].replace('{name}',e(n)):k[x];
+  };
+  $('#stBox').innerHTML=people().map(p=>`<div class="stp">`+
+    ['strong','weak','hard'].map(x=>`<label class="big">${lab(p,x)}</label><textarea data-k="st.${p}.${x}" rows="6"></textarea>`).join('')+'</div>').join('');
+}
 function renderAll(){
   applyContent();
   document.body.classList.toggle('is-couple',!!S.couple);
   $$('#mode button').forEach(b=>b.classList.toggle('on',(b.dataset.mode==='1')===!!S.couple));
-  renderGoals();renderTop();renderTables();renderSummaryLabels();fillValues();
+  renderGoals();renderTop();renderTables();renderSummaryLabels();renderStrengths();fillValues();
   if(S.gen){$('#wheelOut').style.display='block';$('#genTxt').textContent=C.ui.genUpdate;paintResults();paintWheels(1)}
 }
 document.addEventListener('input',e=>{
   const el=e.target;
-  if(el.dataset.k){S[el.dataset.k]=el.type==='checkbox'?el.checked:el.value;save();if(el.dataset.k.startsWith('n.')){renderGoals();renderTop();renderTables();fillValues();if(S.gen){paintResults();paintWheels(1)}}return}
+  if(el.dataset.k){S[el.dataset.k]=el.type==='checkbox'?el.checked:el.value;save();if(el.dataset.k.startsWith('n.')){renderGoals();renderTop();renderTables();renderStrengths();fillValues();if(S.gen){paintResults();paintWheels(1)}}return}
   if(el.dataset.an!==undefined){
     const[p,id]=el.dataset.an.split(':'),a=areas(p).find(x=>x.id==id);if(!a)return;a.name=el.value;save();
     const has=!!el.value.trim(),row=el.closest('.arow');row.classList.toggle('empty',!has);row.querySelectorAll('input.num').forEach(x=>x.disabled=!has);
@@ -523,7 +540,7 @@ async function loadFromHash(){
 }
 
 /* ---- ניווט: איפה אני ---- */
-const SEC=['welcome','goals','current','wheel','summary'];let lastActive=-1;
+const SEC=['welcome','goals','current','wheel','strengths','summary'];let lastActive=-1;
 function spy(){
   const y=window.scrollY+140;let cur=0;
   SEC.forEach((id,i)=>{if($('#'+id).getBoundingClientRect().top+window.scrollY<=y)cur=i});
