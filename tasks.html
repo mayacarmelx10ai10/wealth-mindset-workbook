@@ -51,7 +51,7 @@ a.btn{display:inline-block;margin-top:14px;background:var(--ink);color:#fff;text
 <p class="lead">לקראת המפגש הבא, הכנתי לכם מספר משימות שיעזרו לנו להבין מה חשוב לכם, לאן אתם רוצים להגיע.</p>
 <p class="lead">אין תשובות נכונות או לא נכונות. הקדישו זמן לחשיבה אישית. נעבור על הכל ביחד בפגישה הבאה.</p>
 
-<div class="bar"><div class="t"><span>ההתקדמות שלכם</span><span id="cnt">0 מתוך 0</span></div><div class="track"><div class="fill" id="fill"></div></div></div>
+<div class="bar"><div class="t"><span>ההתקדמות שלכם</span></div><div class="track"><div class="fill" id="fill"></div></div></div>
 
 <section>
 <h2><span class="n">01</span>החזון שלכם לעשר השנים הקרובות</h2>
@@ -117,7 +117,6 @@ var saved=[];try{saved=JSON.parse(localStorage.getItem(K)||'[]')}catch(e){}
 boxes.forEach(function(b,i){b.checked=!!saved[i];b.addEventListener('change',upd)});
 function upd(){
   var d=boxes.filter(function(b){return b.checked}).length;
-  document.getElementById('cnt').textContent=d+' מתוך '+boxes.length;
   document.getElementById('fill').style.width=(100*d/boxes.length)+'%';
   try{localStorage.setItem(K,JSON.stringify(boxes.map(function(b){return b.checked})))}catch(e){}
 }
