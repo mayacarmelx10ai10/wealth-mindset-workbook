@@ -109,8 +109,6 @@ a.btn{display:inline-block;margin-top:14px;background:var(--ink);color:#fff;text
 </section>
 
 <p class="sign">מחכה לשמוע על החלומות, המטרות והעתיד שאתם רוצים לעצמכם.<br><b>מאיה</b></p>
-<a class="btn" href="https://mayacarmelx10ai10.github.io/wealth-mindset-workbook/">לחוברת העבודה</a>
-<div><button class="reset" id="reset" type="button">איפוס הסימונים</button></div>
 </div>
 <script>
 (function(){
@@ -123,7 +121,6 @@ function upd(){
   document.getElementById('fill').style.width=(100*d/boxes.length)+'%';
   try{localStorage.setItem(K,JSON.stringify(boxes.map(function(b){return b.checked})))}catch(e){}
 }
-document.getElementById('reset').onclick=function(){boxes.forEach(function(b){b.checked=false});upd()};
 upd();
 })();
 </script>
