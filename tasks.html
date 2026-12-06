@@ -32,6 +32,8 @@ label.c input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 label.c a{display:inline;color:#3D2FB0;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;background:var(--accent);border-radius:8px;padding:1px 8px;margin:0 1px}
 label.c a::after{content:" \2196";font-size:.9em}
 label.c a:hover,label.c a:focus-visible{background:#C9BFF5;outline:none}
+label.c a:active{background:#3D2FB0;color:#fff;transform:scale(.96)}
+label.c a{transition:transform .08s,background .1s}
 label.c input:checked+span{color:var(--mute);text-decoration:line-through;text-decoration-color:#C9C4B6}
 ul{margin:4px 0 8px;padding-inline-start:28px}
 li{margin:3px 0}
@@ -50,8 +52,6 @@ a.btn{display:inline-block;margin-top:14px;background:var(--ink);color:#fff;text
 <h1>משימות לקראת מפגש האימון – מטרות ויעדים</h1>
 <p class="lead">לקראת המפגש הבא, הכנתי לכם מספר משימות שיעזרו לנו להבין מה חשוב לכם, לאן אתם רוצים להגיע.</p>
 <p class="lead">אין תשובות נכונות או לא נכונות. הקדישו זמן לחשיבה אישית. נעבור על הכל ביחד בפגישה הבאה.</p>
-
-<div class="bar"><div class="t"><span>ההתקדמות שלכם</span></div><div class="track"><div class="fill" id="fill"></div></div></div>
 
 <section>
 <h2><span class="n">01</span>החזון שלכם לעשר השנים הקרובות</h2>
@@ -116,8 +116,6 @@ var boxes=[].slice.call(document.querySelectorAll('input[type=checkbox]')),K='ta
 var saved=[];try{saved=JSON.parse(localStorage.getItem(K)||'[]')}catch(e){}
 boxes.forEach(function(b,i){b.checked=!!saved[i];b.addEventListener('change',upd)});
 function upd(){
-  var d=boxes.filter(function(b){return b.checked}).length;
-  document.getElementById('fill').style.width=(100*d/boxes.length)+'%';
   try{localStorage.setItem(K,JSON.stringify(boxes.map(function(b){return b.checked})))}catch(e){}
 }
 upd();
