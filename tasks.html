@@ -30,7 +30,9 @@ label.c input{appearance:none;-webkit-appearance:none;flex:none;width:26px;heigh
 label.c input:checked{background:var(--accent2)}
 label.c input:checked::after{content:"";width:6px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
 label.c input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-label.c a{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--accent2);text-underline-offset:3px}
+label.c a{display:inline-block;background:var(--accent);color:var(--ink);font-weight:700;text-decoration:none;border-radius:999px;padding:1px 14px;margin:0 2px;border:1.5px solid var(--accent2);transition:background .15s}
+label.c a::after{content:" \2196";font-size:.9em}
+label.c a:hover,label.c a:focus-visible{background:var(--accent2);color:#fff;outline:none}
 label.c input:checked+span{color:var(--mute);text-decoration:line-through;text-decoration-color:#C9C4B6}
 ul{margin:4px 0 8px;padding-inline-start:28px}
 li{margin:3px 0}
