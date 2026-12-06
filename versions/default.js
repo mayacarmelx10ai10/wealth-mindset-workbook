@@ -63,7 +63,7 @@ window.VERSIONS.default = {
   },
   /* תוויות קבועות שנראות בחוברת */
   ui: {
-    modeSingle: 'יחיד', modeCouple: 'אנחנו ממלאים כזוג', autosave: 'נשמר אוטומטית במכשיר הזה',
+    modeSingle: 'אני', modeCouple: 'אנחנו', autosave: 'נשמר אוטומטית במכשיר הזה',
     goalItem: 'יעד/חלום', goalDesc: 'תיאור היעד/החלום', importance: 'חשיבות', when: 'מתי?',
     cost: 'עלות משוערת', hasSource: 'האם יש מקור כספי?', yes: 'כן', no: 'לא', addNote: 'הוספת הערה',
     topGoal: "מטרה מס'", topName: 'שם המטרה', topMoney: 'כמה כסף?',
