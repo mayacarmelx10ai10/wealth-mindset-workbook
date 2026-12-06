@@ -325,7 +325,7 @@ const yesno=k=>`<div class="seg sm" data-yn="${k}">${['כן','לא'].map(v=>`<bu
 /* ---- יעדים ---- */
 function renderGoals(){
   const n=S.goalsN||C.goals.count,c=!!S.couple;
-  $('#goalsSub').textContent=C.goals.sub;
+  {const g=String(C.goals.sub).replace(/</g,'&lt;'),i=g.indexOf('. ');$('#goalsSub').innerHTML=i>0?'<b>'+g.slice(0,i+1)+'</b>'+g.slice(i+1):'<b>'+g+'</b>';}
   $('#goalList').innerHTML=[...Array(n)].map((_,i)=>`<div class="goal">
 <div class="ttl"><div class="n">${i+1}</div><span data-c="ui.goalItem">${C.ui.goalItem}</span>${owner('g.'+i+'.o')}${n>1?`<button class="trash noprint" data-del="${i}" title="מחיקה" aria-label="מחיקה"><i class="ri-delete-bin-line"></i></button>`:''}</div>
 <div class="g1">
@@ -342,8 +342,8 @@ function renderTop(){
   $('#curTitle').textContent=c?C.current.titleCouple:C.current.titleSingle;
   $('#topGoals').innerHTML=[1,2].map(n=>`<div class="tgc"><div class="ttl"><div class="n">${n}</div><span><span data-c="ui.topGoal">${C.ui.topGoal}</span> ${n}</span>${owner('t'+n+'.o')}</div>
 <div class="tg"><div class="a"><label data-c="ui.topName">${C.ui.topName}</label><input type="text" data-k="t${n}.name"></div>
-<div><label data-c="ui.when">${C.ui.when}</label>${dateSel('t'+n+'.w')}</div>
 <div class="m"><label data-c="ui.topMoney">${C.ui.topMoney}</label>${money('t'+n+'.money')}</div></div>
+<label style="margin-top:18px">${c?C.current.whenCouple:C.current.whenSingle}</label><textarea data-k="t${n}.when"></textarea>
 <label style="margin-top:18px">${c?C.current.howCouple:C.current.howSingle}</label><textarea data-k="t${n}.how"></textarea></div>`).join('');
 }
 
