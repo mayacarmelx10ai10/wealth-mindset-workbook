@@ -136,7 +136,7 @@ section#save{background:none;box-shadow:none;padding:6px 0 0;margin-top:8px}
 .bigbtn{display:flex;justify-content:center;align-items:center;gap:10px;width:100%;margin-top:30px;border:0;border-radius:16px;padding:16px;font-size:18px;font-weight:700;background:var(--ink);color:#fff;cursor:pointer;box-shadow:none}
 #wheelOut{display:none;margin-top:30px}
 .wheels{display:grid;grid-template-columns:1fr;gap:26px}
-.is-couple .wheels{grid-template-columns:1fr 1fr;gap:14px}
+.is-couple .wheels{grid-template-columns:1fr;gap:26px}.is-couple .wb{max-width:480px;margin-inline:auto;width:100%}
 .wb svg{width:100%;height:auto;display:block}
 .wb svg text{direction:ltr}
 .wn{font-weight:700;font-size:20px;text-align:center}
@@ -182,8 +182,7 @@ label.big:first-of-type{margin-top:0}
 #stat{position:fixed;bottom:18px;left:18px;z-index:15;display:flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--hair);box-shadow:0 6px 20px rgba(0,0,0,.08);border-radius:99px;padding:7px 16px 7px 12px;font-size:14px;font-weight:700;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none}
 #stat.show{opacity:1;transform:none}
 #stat i{color:#2E9E57;font-size:17px}
-@media(min-width:960px){.is-couple #wheelOut .wheels{width:calc(100% + 280px);margin-inline:-140px}}
-@media(max-width:640px){.is-couple .wheels{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:6px}.is-couple .wb{flex:0 0 88%;scroll-snap-align:center}.is-couple .results{grid-template-columns:1fr}}
+@media(max-width:640px){.is-couple .results{grid-template-columns:1fr}}
 @media(max-width:560px){.thead,.arow{grid-template-columns:1fr 62px 62px;gap:6px}input.num{width:56px}.g2{padding-inline-start:0}.note,.lnk{margin-inline-start:0}.names{grid-template-columns:1fr}}
 @media print{nav,.noprint,.lnk,.addbtn,.bigbtn,.btns,#toast,#stat,.seg.xs button:not(.on){display:none!important}.wrap{max-width:none}section{padding:12px 0;box-shadow:none;margin:0;border-radius:0}.goal,.tgc,.wb,.key,.arow,.res{break-inside:avoid}.is-couple .wheels{display:grid;grid-template-columns:1fr 1fr;width:100%;margin-inline:0}.is-couple .wb{flex:none}.is-couple .results{grid-template-columns:1fr 1fr}.seg button:not(.on){display:none}}
 </style>
